@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galih Priambudi, S.P. - Entrepreneur & Creative Creator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .brand-font {
+            font-family: 'Cormorant Garamond', serif;
+        }
+        .text-gold {
+            color: #b38728;
+        }
+        .border-gold {
+            border-color: #b38728;
+        }
+        .bg-gold {
+            background-color: #b38728;
+        }
+        .card-blur {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+        }
+        .nav-scrolled {
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+        }
+        /* Animasi Modal */
+        .modal-animate {
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+        .modal-hidden {
+            opacity: 0;
+            pointer-events: none;
+            transform: scale(0.95);
+        }
+        .modal-visible {
+            opacity: 1;
+            pointer-events: auto;
+            transform: scale(1);
+        }
+        /* Style Tambahan untuk Filter Portofolio */
+        .portfolio-item {
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .portfolio-item.hidden-item {
+            display: none;
+            opacity: 0;
+            transform: scale(0.9);
+        }
+        .tab-active {
+            background-color: #b38728;
+            color: white;
+            border-color: #b38728;
+        }
+        /* Style Widget Jam */
+        .widget-glass {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(179, 135, 40, 0.2);
+        }
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 2px;
+            font-size: 0.65rem;
+        }
+        .calendar-day-active {
+            background-color: #b38728;
+            color: white;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="bg-white text-slate-900">
+
+    <!-- Navigasi -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-6">
+        <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
+            <a href="#" class="brand-font text-2xl font-bold tracking-widest uppercase text-slate-900">Galih Priambudi, S.P.</a>
+            <div class="hidden md:flex space-x-8 text-sm font-medium uppercase tracking-widest">
+                <a href="#about" class="hover:text-gold transition">Tentang</a>
+                <a href="#business" class="hover:text-gold transition">Bisnis</a>
+                <button onclick="toggleModal(true)" class="hover:text-gold transition uppercase tracking-widest">Kontak</button>
+            </div>
+            <button class="md:hidden text-2xl" onclick="toggleModal(true)"><i class="fas fa-bars"></i></button>
+        </div>
+    </nav>
+
+    <!-- Bagian Hero -->
+    <section id="about" class="min-h-screen flex items-center relative overflow-hidden bg-slate-50">
+        <div class="absolute inset-0 z-0 opacity-20">
+            <div class="absolute top-20 left-10 w-72 h-72 bg-yellow-200 rounded-full blur-3xl"></div>
+            <div class="absolute bottom-20 right-10 w-96 h-96 bg-purple-200 rounded-full blur-3xl"></div>
+        </div>
+        
+        <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-12 items-center relative z-10 pt-24 pb-12">
+            <div>
+                <span class="inline-block px-4 py-1 border border-gold text-gold text-xs font-bold tracking-[0.2em] uppercase mb-6">Entrepreneur & Creator</span>
+                <h1 class="brand-font text-5xl md:text-7xl leading-tight mb-8">Building Beauty, Creating Stories, <span class="italic text-gold">Inspiring Journeys.</span></h1>
+                
+                <!-- Terintegrasi: Widget Kalender & Jam Versi Lengkap -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+                    <!-- Widget Kalender Lengkap -->
+                    <div class="widget-glass p-4 rounded-2xl shadow-sm border-l-4 border-gold">
+                        <div class="flex justify-between items-start mb-3">
+                            <div>
+                                <h3 id="calendar-month-year" class="text-slate-800 font-bold text-sm uppercase">Maret 2024</h3>
+                                <div id="islamic-date" class="text-gold text-[10px] font-medium italic">Ramadhan 1445 H</div>
+                                <div id="javanese-date" class="text-slate-400 text-[9px] font-medium">Pon, 21 Pasa 1957</div>
+                            </div>
+                            <i class="fas fa-calendar-alt text-gold/30"></i>
+                        </div>
+                        <div class="calendar-grid mb-1 text-slate-400 font-bold text-center">
+                            <div>S</div><div>S</div><div>R</div><div>K</div><div>J</div><div>S</div><div>M</div>
+                        </div>
+                        <div id="calendar-days" class="calendar-grid text-center text-slate-600">
+                            <!-- JS will fill this -->
+                        </div>
+                    </div>
+
+                    <!-- Widget Jam Dunia Lengkap -->
+                    <div class="widget-glass p-4 rounded-2xl shadow-sm space-y-3">
+                        <!-- WIB -->
+                        <div class="flex justify-between items-center">
+                            <div class="flex flex-col">
+                                <span class="text-[9px] font-bold text-slate-400 uppercase tracking-widest">WIB (Jakarta)</span>
+                                <span id="clock-wib" class="text-lg font-mono font-bold text-slate-800">00:00:00</span>
+                            </div>
+                            <div class="flex flex-col text-right">
+                                <span class="text-[9px] font-bold text-slate-400 uppercase tracking-widest">WITA (Bali)</span>
+                                <span id="clock-wita" class="text-sm font-mono font-bold text-slate-500">00:00</span>
+                            </div>
+                        </div>
+                        <!-- WIT & MEKAH -->
+                        <div class="pt-2 border-t border-slate-100 flex justify-between items-center">
+                            <div class="flex flex-col">
+                                <span class="text-[9px] font-bold text-slate-400 uppercase tracking-widest">WIT (Papua)</span>
+                                <span id="clock-wit" class="text-sm font-mono font-bold text-slate-500">00:00</span>
+                            </div>
+                            <div class="flex flex-col text-right">
+                                <span class="text-[9px] font-bold text-gold uppercase tracking-widest flex items-center justify-end">
+                                    <i class="fas fa-kaaba mr-1 text-[8px]"></i> Makkah
+                                </span>
+                                <span id="clock-makkah" class="text-lg font-mono font-bold text-gold">00:00</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <p class="text-slate-600 text-base mb-8 leading-relaxed text-justify">
+                    Galih Priambudi adalah seorang entrepreneur dan content creator dari Jawa Tengah yang telah menjalankan bisnis tanaman anggrek selama lebih dari 10 tahun melalui brand <span class="font-semibold text-slate-900">Anggrek Sekar Gumilang</span>. Selain mengembangkan bisnis florikultura, ia juga aktif sebagai kreator konten melalui <span class="font-semibold text-slate-900">Genus Storial</span>, mengembangkan jaringan bisnis umroh bersama <span class="font-semibold text-slate-900">Samira Travel</span>, serta menghadirkan berbagai <span class="font-semibold text-slate-900">Produk Digital</span> edukatif.
+                </p>
+                
+                <div class="flex items-center space-x-6 mb-10">
+                    <a href="https://instagram.com/galihpriambudi" target="_blank" class="text-slate-400 hover:text-[#E4405F] transition-all transform hover:scale-110">
+                        <i class="fab fa-instagram text-2xl"></i>
+                    </a>
+                    <a href="https://tiktok.com/@galihpriambudi.aja" target="_blank" class="text-slate-400 hover:text-[#000000] transition-all transform hover:scale-110">
+                        <i class="fab fa-tiktok text-2xl"></i>
+                    </a>
+                    <a href="https://www.youtube.com/@GalihPriambudii" target="_blank" class="text-slate-400 hover:text-[#FF0000] transition-all transform hover:scale-110">
+                        <i class="fab fa-youtube text-2xl"></i>
+                    </a>
+                </div>
+
+                <div class="flex flex-wrap gap-4">
+                    <a href="#business" class="bg-slate-900 text-white px-8 py-4 rounded-full font-semibold hover:bg-slate-800 transition">Eksplorasi Bisnis</a>
+                    <button onclick="toggleModal(true)" class="border border-gold text-gold px-8 py-4 rounded-full font-semibold hover:bg-gold hover:text-white transition">Hubungi Saya</button>
+                </div>
+            </div>
+            <div class="relative hidden lg:block">
+                <div class="w-full h-[600px] md:h-[700px] rounded-2xl overflow-hidden shadow-2xl grayscale hover:grayscale-0 transition duration-1000">
+                    <img src="https://lh3.googleusercontent.com/d/1co_G_ZBt_wf2s3TcjNPy_GFvIG7Kr5ba" alt="Galih Priambudi" class="w-full h-full object-cover" onerror="this.src='https://i.postimg.cc/7LqXRsq7/IMG-1164-PROFIL-FOTO-GALIH.jpg'">
+                </div>
+                <div class="absolute -bottom-6 -left-6 bg-white p-6 md:p-8 rounded-2xl shadow-xl max-w-xs card-blur border border-slate-100">
+                    <p class="italic text-slate-600 font-serif text-sm md:text-base">"Usaha adalah salah satu ikhtiar kita sebagai manusia, dengan tantangan di setiap langkah akan menentukan kamu seperti apa di masa depan."</p>
+                    <p class="mt-4 font-bold text-slate-900">- Galih Priambudi, S.P.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Unit Bisnis & Portofolio -->
+    <section id="business" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="mb-12 text-center">
+                <h2 class="brand-font text-5xl mb-4 text-slate-900">Unit Bisnis & Portofolio</h2>
+                <div class="w-24 h-1 bg-gold mx-auto mb-8"></div>
+                
+                <!-- Filter Tab Navigasi -->
+                <div class="flex flex-wrap justify-center gap-3 mb-12">
+                    <button onclick="filterPortfolio('all')" class="portfolio-tab tab-active px-6 py-2 rounded-full border border-slate-200 text-sm font-medium uppercase tracking-wider transition hover:border-gold">Semua</button>
+                    <button onclick="filterPortfolio('anggrek')" class="portfolio-tab px-6 py-2 rounded-full border border-slate-200 text-sm font-medium uppercase tracking-wider transition hover:border-gold">Anggrek</button>
+                    <button onclick="filterPortfolio('creative')" class="portfolio-tab px-6 py-2 rounded-full border border-slate-200 text-sm font-medium uppercase tracking-wider transition hover:border-gold">Creative</button>
+                    <button onclick="filterPortfolio('travel')" class="portfolio-tab px-6 py-2 rounded-full border border-slate-200 text-sm font-medium uppercase tracking-wider transition hover:border-gold">Travel</button>
+                    <button onclick="filterPortfolio('digital')" class="portfolio-tab px-6 py-2 rounded-full border border-slate-200 text-sm font-medium uppercase tracking-wider transition hover:border-gold">Digital</button>
+                </div>
+            </div>
+
+            <div id="portfolio-grid" class="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+                
+                <!-- KATEGORI: ANGGREK SEKAR GUMILANG -->
+                <div class="portfolio-item flex flex-col" data-category="anggrek" data-main="true">
+                    <div class="group relative overflow-hidden rounded-3xl aspect-[4/5] cursor-pointer bg-[#005a5a] mb-4 shadow-lg" onclick="toggleModal(true)">
+                        <img src="https://lh3.googleusercontent.com/d/1l5-GnWxzbymAYL0003fVRLFNMymB4NFh" alt="Logo Anggrek Sekar Gumilang" class="absolute inset-0 w-full h-full object-cover transition duration-700 group-hover:scale-115">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-60"></div>
+                        <div class="absolute inset-0 p-6 flex flex-col justify-end text-white">
+                            <span class="text-[10px] tracking-[0.2em] uppercase mb-1 opacity-70">Agrobisnis</span>
+                            <h4 class="brand-font text-xl font-bold">Anggrek Sekar Gumilang</h4>
+                            <p class="text-[10px] mt-2 opacity-0 group-hover:opacity-100 transition duration-300">Budidaya dan bursa berbagai jenis anggrek | Pelatihan | Jasa Perawatan | Plant only | Magang | Hampers anggrek Purwokerto. | INSTAGRAM : @anggrek_sekargumilang</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- KATEGORI: GENUS STORIAL -->
+                <div class="portfolio-item flex flex-col" data-category="creative" data-main="true">
+                    <div class="group relative overflow-hidden rounded-3xl aspect-[4/5] cursor-pointer bg-slate-900 mb-4 shadow-lg" onclick="toggleModal(true)">
+                        <img src="https://lh3.googleusercontent.com/d/1aawVAXtz9H7Z7FEFCbxYHkv0T4FSu2Eg" alt="Genus Storial" class="absolute inset-0 w-full h-full object-cover transition duration-700 group-hover:scale-110 opacity-80">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+                        <div class="absolute inset-0 p-6 flex flex-col justify-end text-white">
+                            <span class="text-[10px] tracking-[0.2em] uppercase mb-1 opacity-70">Creative Studio</span>
+                            <h4 class="brand-font text-xl font-bold">Genus Storial</h4>
+                            <p class="text-[10px] mt-2 opacity-0 group-hover:opacity-100 transition duration-300">Produksi konten visual kreatif dan storytelling brand | Wedding | Prewedding | Engagement | Event | Produk UMKM | Brand komersial Konten.| INSTAGRAM : @genus.storial | @genusstorial.content</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- KATEGORI: SAMIRA TRAVEL -->
+                <div class="portfolio-item flex flex-col" data-category="travel" data-main="true">
+                    <div class="group relative overflow-hidden rounded-3xl aspect-[4/5] cursor-pointer bg-slate-900 mb-4 shadow-lg" onclick="toggleModal(true)">
+                        <img src="https://lh3.googleusercontent.com/d/1PQWpT9ZFL5zl3yKAf7ir0gQBGo4XBDZn" alt="Samira Travel" class="absolute inset-0 w-full h-full object-cover transition duration-700 group-hover:scale-110 opacity-80">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+                        <div class="absolute inset-0 p-6 flex flex-col justify-end text-white">
+                            <span class="text-[10px] tracking-[0.2em] uppercase mb-1 opacity-70">Haji & Umroh</span>
+                            <h4 class="brand-font text-xl font-bold leading-tight">Samira Travel</h4>
+                            <p class="text-[10px] mt-2 opacity-0 group-hover:opacity-100 transition duration-300">Teman dan Wasilah kamu untuk ibadah haji dan umroh ke Baitullah Insyallah dengan pelayanan terbaik.| INSTAGRAM : @samiraumroh.pwt</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- KATEGORI: PRODUK DIGITAL -->
+                <div class="portfolio-item flex flex-col" data-category="digital" data-main="true">
+                    <div class="group relative overflow-hidden rounded-3xl aspect-[4/5] cursor-pointer bg-gold mb-4 shadow-lg" onclick="toggleModal(true)">
+                        <img src="https://lh3.googleusercontent.com/d/1YuW6v1DS5JS0Dc5fraeBPuqwvKT6vZZw" alt="Product Digital" class="absolute inset-0 w-full h-full object-cover transition duration-700 group-hover:scale-110 opacity-80">
+                        <div class="absolute inset-0 flex items-center justify-center text-white">
+                            <i class="fas fa-laptop-code text-6xl opacity-30"></i>
+                        </div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+                        <div class="absolute inset-0 p-6 flex flex-col justify-end text-white">
+                            <span class="text-[10px] tracking-[0.2em] uppercase mb-1 opacity-70">Digital Assets</span>
+                            <h4 class="brand-font text-xl font-bold">Produk Digital</h4>
+                            <p class="text-[10px] mt-2 opacity-0 group-hover:opacity-100 transition duration-300">Edukasi dan strategi digital untuk kemajuan bisnis | AI TOOLS | LUT | EBOOK SHARE.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SUB: YOUTUBE STREAMING MAKKAH -->
+                <div class="portfolio-item flex flex-col" data-category="travel" data-main="true">
+                    <div class="group relative overflow-hidden rounded-3xl aspect-[4/5] cursor-pointer bg-red-600 mb-4 shadow-lg" onclick="window.open('https://www.youtube.com/live/yhPX3UgRwGM?si=Uadg_NSiEkUkaIGz', '_blank')">
+                        <img src="https://lh3.googleusercontent.com/d/19kZSLobLmPFWJGkNp0aD8hKjyf_MfTqu" alt="YouTube Makkah" class="absolute inset-0 w-full h-full object-cover transition duration-700 group-hover:scale-110 opacity-60">
+                        <div class="absolute inset-0 flex items-center justify-center text-white z-10">
+                            <i class="fab fa-youtube text-7xl drop-shadow-lg"></i>
+                        </div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-red-900/90 via-transparent to-transparent"></div>
+                        <div class="absolute inset-0 p-6 flex flex-col justify-end text-white">
+                            <span class="text-[10px] tracking-[0.2em] uppercase mb-1 opacity-90">Live Stream</span>
+                            <h4 class="brand-font text-xl font-bold leading-tight">Makkah Live Streaming</h4>
+                            <p class="text-[10px] mt-2 opacity-0 group-hover:opacity-100 transition duration-300">Update siaran langsung suasana Baitullah melalui kanal YouTube.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SUB: YOUTUBE STREAMING MADINAH -->
+                <div class="portfolio-item flex flex-col" data-category="travel" data-main="true">
+                    <div class="group relative overflow-hidden rounded-3xl aspect-[4/5] cursor-pointer bg-green-700 mb-4 shadow-lg" onclick="window.open('https://www.youtube.com/live/3L7Gf0BD0gc?si=4DGsZgFYqLnn44pq', '_blank')">
+                        <img src="https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?q=80&w=600&auto=format&fit=crop" alt="YouTube Madinah" class="absolute inset-0 w-full h-full object-cover transition duration-700 group-hover:scale-110 opacity-60 saturate-150">
+                        <div class="absolute inset-0 flex items-center justify-center text-white z-10">
+                            <i class="fab fa-youtube text-7xl drop-shadow-lg"></i>
+                        </div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-green-900/90 via-transparent to-transparent"></div>
+                        <div class="absolute inset-0 p-6 flex flex-col justify-end text-white">
+                            <span class="text-[10px] tracking-[0.2em] uppercase mb-1 opacity-90">Live Stream</span>
+                            <h4 class="brand-font text-xl font-bold leading-tight">Madinah Live Streaming</h4>
+                            <p class="text-[10px] mt-2 opacity-0 group-hover:opacity-100 transition duration-300">Siaran langsung suasana Masjid Nabawi, Madinah melalui kanal YouTube.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ITEM LAINNYA (Dihidden di tab 'Semua' karena data-main="false") -->
+                <div class="portfolio-item flex flex-col" data-category="anggrek" data-main="false">
+                    <div class="group relative overflow-hidden rounded-3xl aspect-[4/5] cursor-pointer shadow-md" onclick="toggleModal(true)">
+                        <img src="https://images.unsplash.com/photo-1599026330962-436109968988?q=80&w=600&auto=format&fit=crop" alt="Anggrek Premium" class="w-full h-full object-cover transition group-hover:scale-110">
+                        <div class="absolute bottom-4 left-4 text-white font-bold brand-font text-lg">Koleksi Premium</div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal Pilihan -->
+    <div id="contactModal" class="fixed inset-0 z-[100] flex items-center justify-center p-4 modal-animate modal-hidden">
+        <div class="absolute inset-0 bg-slate-900/60 backdrop-blur-sm" onclick="toggleModal(false)"></div>
+        <div class="relative bg-white w-full max-w-xl rounded-3xl shadow-2xl overflow-hidden">
+            <div class="p-8 border-b border-slate-100 flex justify-between items-center">
+                <div>
+                    <h3 class="brand-font text-2xl font-bold">Pilih Layanan</h3>
+                    <p class="text-sm text-slate-500">Silakan pilih bidang yang ingin Anda tanyakan</p>
+                </div>
+                <button onclick="toggleModal(false)" class="text-slate-400 hover:text-slate-900 transition">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            
+            <div class="p-6 grid gap-3 max-h-[70vh] overflow-y-auto">
+                <a href="https://lynk.id/galihpriambudi" target="_blank" class="group flex items-center p-5 rounded-2xl border-2 border-slate-900 bg-slate-900 text-white hover:bg-slate-800 transition shadow-lg scale-[1.02]">
+                    <div class="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center text-white transition shrink-0">
+                        <i class="fas fa-link text-xl"></i>
+                    </div>
+                    <div class="ml-4 text-left">
+                        <h4 class="font-bold text-sm md:text-base italic">lynk.id/galihpriambudi</h4>
+                        <p class="text-[10px] md:text-xs text-slate-300 uppercase tracking-wider font-medium">Semua Link & Ekosistem Digital</p>
+                    </div>
+                    <i class="fas fa-external-link-alt ml-auto text-white/50 group-hover:text-white group-hover:translate-x-1 transition"></i>
+                </a>
+
+                <div class="relative py-2 text-center">
+                    <span class="bg-white px-4 text-[10px] uppercase tracking-widest text-slate-400 font-bold">Atau Hubungi Via WhatsApp</span>
+                    <div class="absolute inset-0 flex items-center -z-10"><div class="w-full h-px bg-slate-100"></div></div>
+                </div>
+
+                <a href="https://wa.me/6282137425699?text=Halo%20Admin%20Anggrek%20Sekar%20Gumilang" target="_blank" class="group flex items-center p-4 rounded-2xl border border-slate-100 hover:border-gold hover:bg-slate-50 transition">
+                    <div class="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center text-green-600 group-hover:bg-gold group-hover:text-white transition shrink-0">
+                        <i class="fas fa-leaf text-xl"></i>
+                    </div>
+                    <div class="ml-4 text-left">
+                        <h4 class="font-bold text-slate-900 text-sm md:text-base">Anggrek Sekar Gumilang</h4>
+                        <p class="text-[10px] md:text-xs text-slate-500">Konsultasi Tanaman & Pembelian Anggrek</p>
+                    </div>
+                    <i class="fas fa-chevron-right ml-auto text-slate-300 group-hover:text-gold"></i>
+                </a>
+
+                <a href="https://wa.me/6282137425699?text=Halo%20Genus%20Storial" target="_blank" class="group flex items-center p-4 rounded-2xl border border-slate-100 hover:border-gold hover:bg-slate-50 transition">
+                    <div class="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center text-purple-600 group-hover:bg-gold group-hover:text-white transition shrink-0">
+                        <i class="fas fa-camera text-xl"></i>
+                    </div>
+                    <div class="ml-4 text-left">
+                        <h4 class="font-bold text-slate-900 text-sm md:text-base">Genus Storial</h4>
+                        <p class="text-[10px] md:text-xs text-slate-500">Jasa Photography, Videography & Konten</p>
+                    </div>
+                    <i class="fas fa-chevron-right ml-auto text-slate-300 group-hover:text-gold"></i>
+                </a>
+
+                <a href="https://wa.me/6282137425699?text=Halo%20Produk%20Digital" target="_blank" class="group flex items-center p-4 rounded-2xl border border-slate-100 hover:border-gold hover:bg-slate-50 transition">
+                    <div class="w-12 h-12 bg-yellow-100 rounded-xl flex items-center justify-center text-gold group-hover:bg-gold group-hover:text-white transition shrink-0">
+                        <i class="fas fa-lightbulb text-xl"></i>
+                    </div>
+                    <div class="ml-4 text-left">
+                        <h4 class="font-bold text-slate-900 text-sm md:text-base">Produk Digital</h4>
+                        <p class="text-[10px] md:text-xs text-slate-500">E-Book, E-Course & Digital Strategy</p>
+                    </div>
+                    <i class="fas fa-chevron-right ml-auto text-slate-300 group-hover:text-gold"></i>
+                </a>
+
+                <a href="https://wa.me/6282137425699?text=Halo%20Samira%20Travel" target="_blank" class="group flex items-center p-4 rounded-2xl border border-slate-100 hover:border-gold hover:bg-slate-50 transition">
+                    <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center text-blue-600 group-hover:bg-gold group-hover:text-white transition shrink-0">
+                        <i class="fas fa-kaaba text-xl"></i>
+                    </div>
+                    <div class="ml-4 text-left">
+                        <h4 class="font-bold text-slate-900 text-sm md:text-base">Samira Travel</h4>
+                        <p class="text-[10px] md:text-xs text-slate-500">Pendaftaran Umroh & Haji</p>
+                    </div>
+                    <i class="fas fa-chevron-right ml-auto text-slate-300 group-hover:text-gold"></i>
+                </a>
+
+                <a href="https://wa.me/6282137425699?text=Hallo%20kak%20Galih%20Priambudi" target="_blank" class="group flex items-center p-4 rounded-2xl border border-slate-900 bg-slate-50 hover:bg-slate-900 hover:text-white transition mt-2">
+                    <div class="w-12 h-12 bg-slate-900 rounded-xl flex items-center justify-center text-white group-hover:bg-white group-hover:text-slate-900 transition shrink-0">
+                        <i class="fas fa-handshake text-xl"></i>
+                    </div>
+                    <div class="ml-4 text-left">
+                        <h4 class="font-bold text-sm md:text-base">Kolaborasi Personal</h4>
+                        <p class="text-[10px] md:text-xs opacity-60">Chat langsung untuk tawaran kerjasama</p>
+                    </div>
+                    <i class="fas fa-comment-dots ml-auto opacity-30 group-hover:opacity-100 group-hover:translate-x-1 transition"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="py-12 border-t border-slate-100 bg-white">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <div class="brand-font text-2xl font-bold uppercase tracking-widest mb-6">Galih Priambudi, S.P.</div>
+            <div class="flex justify-center space-x-8 mb-8">
+                <a href="https://instagram.com/galihpriambudi" target="_blank" class="text-slate-400 hover:text-[#E4405F] transition-all transform hover:scale-125">
+                    <i class="fab fa-instagram text-2xl"></i>
+                </a>
+                <a href="https://tiktok.com/@galihpriambudi.aja" target="_blank" class="text-slate-400 hover:text-[#000000] transition-all transform hover:scale-125">
+                    <i class="fab fa-tiktok text-2xl"></i>
+                </a>
+                <a href="https://youtube.com/@GalihPriambudii" target="_blank" class="text-slate-400 hover:text-[#FF0000] transition-all transform hover:scale-125">
+                    <i class="fab fa-youtube text-2xl"></i>
+                </a>
+            </div>
+            <p class="text-xs text-slate-400 uppercase tracking-widest">&copy; 2024 Galih Priambudi, S.P. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Logika Kalender Lengkap (Masehi, Hijriah, Jawa)
+        function generateCalendar() {
+            const now = new Date();
+            const year = now.getFullYear();
+            const month = now.getMonth();
+            const today = now.getDate();
+
+            const monthNames = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+            document.getElementById('calendar-month-year').textContent = `${monthNames[month]} ${year}`;
+
+            const firstDay = new Date(year, month, 1).getDay();
+            const totalDays = new Date(year, month + 1, 0).getDate();
+            const calendarDaysContainer = document.getElementById('calendar-days');
+            calendarDaysContainer.innerHTML = '';
+
+            let startOffset = firstDay === 0 ? 6 : firstDay - 1;
+
+            for (let i = 0; i < startOffset; i++) {
+                calendarDaysContainer.innerHTML += '<div></div>';
+            }
+
+            for (let day = 1; day <= totalDays; day++) {
+                const isActive = day === today ? 'calendar-day-active font-bold' : '';
+                calendarDaysContainer.innerHTML += `<div class="py-1 ${isActive}">${day}</div>`;
+            }
+
+            try {
+                const islamicFormatter = new Intl.DateTimeFormat('id-ID-u-ca-islamic-uma-nu-latn', { day: 'numeric', month: 'long', year: 'numeric' });
+                document.getElementById('islamic-date').textContent = islamicFormatter.format(now) + ' H';
+            } catch (e) {
+                document.getElementById('islamic-date').textContent = "Kalender Hijriah Aktif";
+            }
+
+            const pasaran = ["Legi", "Pahing", "Pon", "Wage", "Kliwon"];
+            const baseDate = new Date(2024, 0, 1);
+            const diffDays = Math.floor((now - baseDate) / (1000 * 60 * 60 * 24));
+            const currentPasaran = pasaran[(diffDays + 1) % 5];
+            document.getElementById('javanese-date').textContent = `${currentPasaran}, Penanggalan Jawa Aktif`;
+        }
+
+        // Logika Widget Jam & Dunia Lengkap
+        function updateWidget() {
+            const now = new Date();
+            const formatTime = (tz, showSec = true) => {
+                return new Intl.DateTimeFormat('id-ID', {
+                    hour: '2-digit', minute: '2-digit', second: showSec ? '2-digit' : undefined, hour12: false, timeZone: tz
+                }).format(now).replace(/\./g, ':');
+            };
+            if (document.getElementById('clock-wib')) document.getElementById('clock-wib').textContent = formatTime('Asia/Jakarta');
+            if (document.getElementById('clock-wita')) document.getElementById('clock-wita').textContent = formatTime('Asia/Makassar', false);
+            if (document.getElementById('clock-wit')) document.getElementById('clock-wit').textContent = formatTime('Asia/Jayapura', false);
+            if (document.getElementById('clock-makkah')) document.getElementById('clock-makkah').textContent = formatTime('Asia/Riyadh');
+        }
+
+        setInterval(() => {
+            updateWidget();
+            if (new Date().getMinutes() === 0 && new Date().getSeconds() === 0) generateCalendar();
+        }, 1000);
+
+        document.addEventListener('DOMContentLoaded', () => {
+            generateCalendar();
+            updateWidget();
+            filterPortfolio('all');
+        });
+
+        // Logika Filtering Portofolio
+        function filterPortfolio(category) {
+            const items = document.querySelectorAll('.portfolio-item');
+            const tabs = document.querySelectorAll('.portfolio-tab');
+            tabs.forEach(tab => {
+                tab.classList.remove('tab-active');
+                const tabText = tab.innerText.toLowerCase();
+                if (category === 'all' && tabText === 'semua') {
+                    tab.classList.add('tab-active');
+                } else if (tabText === category.toLowerCase()) {
+                    tab.classList.add('tab-active');
+                }
+            });
+            items.forEach(item => {
+                const itemCategory = item.getAttribute('data-category');
+                const isMain = item.getAttribute('data-main') === 'true';
+                if (category === 'all') {
+                    if (isMain) {
+                        item.classList.remove('hidden-item');
+                    } else {
+                        item.classList.add('hidden-item');
+                    }
+                } else {
+                    if (itemCategory === category) {
+                        item.classList.remove('hidden-item');
+                    } else {
+                        item.classList.add('hidden-item');
+                    }
+                }
+            });
+        }
+
+        function toggleModal(show) {
+            const modal = document.getElementById('contactModal');
+            if (show) {
+                modal.classList.remove('modal-hidden');
+                modal.classList.add('modal-visible');
+                document.body.style.overflow = 'hidden';
+            } else {
+                modal.classList.add('modal-hidden');
+                modal.classList.remove('modal-visible');
+                document.body.style.overflow = '';
+            }
+        }
+
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 100) {
+                navbar.classList.add('nav-scrolled');
+                navbar.classList.remove('py-6');
+                navbar.classList.add('py-4');
+            } else {
+                navbar.classList.remove('nav-scrolled');
+                navbar.classList.remove('py-4');
+                navbar.classList.add('py-6');
+            }
+        });
+    </script>
+</body>
+</html>
